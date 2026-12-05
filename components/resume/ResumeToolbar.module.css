@@ -1,0 +1,11 @@
+.toolbar {
+  max-width: 920px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font: 13px var(--font-mono);
+  color: var(--color-text-subtle);
+}
