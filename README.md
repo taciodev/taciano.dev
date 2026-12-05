@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# taciano.dev
 
-## Getting Started
+Personal portfolio and online resume of Taciano da Hora, built with Next.js (App Router).
 
-First, run the development server:
+| Route        | Page                                   |
+| ------------ | -------------------------------------- |
+| `/`          | Portfolio (single page)                |
+| `/curriculo` | Resume, printable on a single A4 sheet |
+
+Both routes are fully static (`ensureStatic = "navigation"` in `app/layout.tsx`).
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # development server at http://localhost:3000
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+  layout.tsx            Root layout: fonts, metadata, motion bootstrap script
+  globals.css           Design tokens, base styles, motion and print hooks
+  page.tsx              Portfolio route (composes the home sections)
+  curriculo/page.tsx    Resume route
+components/
+  home/                 Portfolio sections (Hero, StatsStrip, About, Skills,
+                        Experience, ExperienceTimeline, Contact, projects/)
+  resume/               ResumeSheet, ResumeToolbar, PrintButton
+  layout/               SiteHeader (nav + mobile menu), Logo
+  ui/                   Shared primitives: Section, Card, TagList, ButtonLink,
+                        MonoLabel, TechLabel, BitrixIcon
+  motion/               MotionController, Counter, data-attribute helpers
+hooks/
+  usePageTransition.ts  Fade-out before navigating between routes
+lib/
+  content.ts            Single source of content for both routes
+  types.ts              Content types
+  format.ts             Period/number formatting and timeline geometry
+  routes.ts             Route paths
+  cx.ts                 Class name helper
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Conventions
 
-## Learn More
+- **Content:** all copy (in Portuguese) lives in `lib/content.ts`; code, types and
+  comments are in English. Section anchors (`#sobre`, `#experiencia`…) and the
+  `/curriculo` route stay in Portuguese because they are public URLs.
+- **Styling:** CSS Modules next to each component; design tokens are CSS custom
+  properties in `app/globals.css`.
+- **Rendering:** components are Server Components by default. Only the header
+  (mobile menu, page transition), `MotionController` and `PrintButton` run on
+  the client.
+- **Motion:** server components mark elements with the helpers in
+  `components/motion/attributes.ts` (`reveal`, `grow`, `enter`); `MotionController`
+  plays them. An inline script adds `html.motion` before first paint only when
+  motion is allowed, so content is never hidden without JavaScript or with
+  `prefers-reduced-motion`.
+- **Experience timeline:** bar positions and periods are derived from each job's
+  `start`/`end` dates; current jobs run until `timeline.asOf`.
 
-To learn more about Next.js, take a look at the following resources:
+## Content to-dos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace the simplified Bitrix24 icon (`components/ui/BitrixIcon.tsx`) with the official logo, if available.
