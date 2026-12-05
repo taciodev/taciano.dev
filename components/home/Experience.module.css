@@ -1,0 +1,73 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.job {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.period {
+  flex: 0 0 160px;
+  font: 13px/1.6 var(--font-mono);
+  color: var(--color-text-subtle);
+}
+.current { color: var(--color-accent); }
+
+.company {
+  flex: 0 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.companyName {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.fullName {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-subtle);
+  text-wrap: pretty;
+}
+
+.title {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.location {
+  font: 13px var(--font-mono);
+  color: var(--color-text-subtle);
+}
+
+.highlights {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+.highlights p { margin: 0; }
+
+/* Tablet: highlights on their own line, aligned with the company column (160 + 28). */
+@media (min-width: 641px) and (max-width: 975px) {
+  .highlights {
+    flex-basis: 100%;
+    margin-left: 188px;
+  }
+}
