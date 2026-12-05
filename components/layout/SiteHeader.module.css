@@ -1,0 +1,112 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(12, 13, 12, .82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.row {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font: 13px var(--font-mono);
+}
+
+.logo { text-decoration: none; }
+
+.links {
+  display: flex;
+  gap: clamp(12px, 2.4vw, 32px);
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.links a { text-decoration: none; }
+
+.resume {
+  text-decoration: none;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: 9px 14px;
+  border-radius: 6px;
+  transition: background .15s;
+}
+.resume:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+.toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.toggle span {
+  width: 18px;
+  height: 1.5px;
+  background: var(--color-text);
+  transition: transform .15s, opacity .15s;
+}
+.row[data-open] .toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.row[data-open] .toggle span:nth-child(2) { opacity: 0; }
+.row[data-open] .toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+@media (max-width: 720px) {
+  .row {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 0 8px;
+  }
+  .logo { margin-right: auto; }
+  .resume {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .toggle { display: flex; }
+  .links { display: none; }
+  .row[data-open] .links {
+    display: flex;
+    order: 4;
+    flex: 1 0 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 8px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-text);
+    font-size: 15px;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .links a:last-child { border-bottom: 0; }
+  .links a::after {
+    content: "→";
+    color: var(--color-text-subtle);
+  }
+}
