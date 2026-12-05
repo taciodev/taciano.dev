@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# handoff de design (referência local, fora do repositório)
+/Portfólio de integração de dados/
+/Portfólio de integração de dados.zip

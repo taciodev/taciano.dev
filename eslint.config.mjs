@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Protótipos do design (referência, não fazem parte do app):
+    "Portfólio de integração de dados/**",
   ]),
 ]);
 
