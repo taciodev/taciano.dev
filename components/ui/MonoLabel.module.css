@@ -1,0 +1,4 @@
+.label {
+  font: 13px var(--font-mono);
+  color: var(--color-text-subtle);
+}

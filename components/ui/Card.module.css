@@ -1,0 +1,12 @@
+.card {
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-surface);
+  transition: transform .2s, border-color .2s;
+}
+.featured { border-color: var(--color-line-strong); }
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-text-subtle);
+}

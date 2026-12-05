@@ -1,0 +1,28 @@
+.button {
+  padding: 14px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  transition: transform .15s, background .15s, border-color .15s;
+}
+.button:hover { transform: translateY(-2px); }
+
+.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.primary:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+.secondary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+}
+.secondary:hover {
+  border-color: var(--color-text-subtle);
+  color: var(--color-text);
+}
